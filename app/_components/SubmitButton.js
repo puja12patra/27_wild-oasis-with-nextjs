@@ -1,0 +1,25 @@
+"use client"
+
+
+import { useFormStatus } from "react-dom";
+
+import toast from "react-hot-toast";
+
+export default function SubmitButton({children, pendingLabel}) {
+  const { pending } = useFormStatus();
+
+   function handleClick() {
+    if (!pending) {
+      toast.success("Updated successfully");
+    }
+  }
+
+
+
+  return (
+    <button   onClick={handleClick} className="bg-accent-500 px-8 py-4 text-primary-800 font-semibold hover:bg-accent-600 transition-all disabled:cursor-not-allowed disabled:bg-gray-500 disabled:text-gray-300"  disabled={pending}>
+      {/* {pending ? "Updating..." : "Update Profile" } */}
+       {pending ? pendingLabel : children }
+    </button>
+  );
+}
